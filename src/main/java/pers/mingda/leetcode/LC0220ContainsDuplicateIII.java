@@ -2,6 +2,7 @@ package pers.mingda.leetcode;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeSet;
 
 public class LC0220ContainsDuplicateIII {
 }
@@ -23,6 +24,30 @@ class LC0220Solution {
       map.put(bucketId, num);
       if (i - indexDiff >= 0) {
         map.remove(Math.floorDiv(nums[i - indexDiff], bucketSize));
+      }
+    }
+    return false;
+  }
+}
+
+class LC0220TreeSetSolution {
+  public boolean containsNearbyAlmostDuplicate(int[] nums, int indexDiff, int valueDiff) {
+    TreeSet<Integer> treeSet = new TreeSet<>();
+    for (int i = 0; i < nums.length; i++) {
+      int num = nums[i];
+      Integer ceiling = treeSet.ceiling(num);
+      if (ceiling != null && ceiling - num <= valueDiff) {
+        return true;
+      }
+
+      Integer floor = treeSet.floor(num);
+      if (floor != null && num - floor <= valueDiff) {
+        return true;
+      }
+
+      treeSet.add(num);
+      if (i >= indexDiff) {
+        treeSet.remove(nums[i - indexDiff]);
       }
     }
     return false;
