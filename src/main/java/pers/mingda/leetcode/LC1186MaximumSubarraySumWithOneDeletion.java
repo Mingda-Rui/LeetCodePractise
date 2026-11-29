@@ -27,3 +27,21 @@ class LC1186KadaneAlgorithmSolution {
     return result;
   }
 }
+
+class LC1186DpSolution {
+  public int maximumSum(int[] arr) {
+    int n = arr.length;
+    int noDelete = arr[0];
+    int oneDelete = 0;
+    int result = arr[0];
+    for (int i = 1; i < n; i++) {
+      oneDelete = Math.max(noDelete, oneDelete + arr[i]);
+      noDelete = Math.max(arr[i], arr[i] + noDelete);
+
+      int max = Math.max(noDelete, oneDelete);
+      result = Math.max(result, max);
+    }
+
+    return result;
+  }
+}
