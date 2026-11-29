@@ -7,14 +7,14 @@ import java.util.concurrent.locks.ReentrantLock;
 public class LC1114PrintInOrder {
 }
 
-class Foo {
+class LC1114Foo {
 
   ReentrantLock lock = new ReentrantLock();
   Condition afterFirst = lock.newCondition();
   Condition afterSecond = lock.newCondition();
   AtomicInteger ai = new AtomicInteger(0);
 
-  public Foo() {
+  public LC1114Foo() {
 
   }
 
