@@ -2,6 +2,7 @@ package pers.mingda.leetcode;
 
 import java.util.Comparator;
 import java.util.PriorityQueue;
+import java.util.TreeMap;
 
 public class LC1438LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit {
 }
@@ -45,3 +46,28 @@ class LC1428Solution {
 }
 
 record LC1438Item(int val, int index) {}
+
+class LC1438TreeMapSolution {
+  public int longestSubarray(int[] nums, int limit) {
+    TreeMap<Integer, Integer> treeMap = new TreeMap<>();
+    int left = 0;
+    int longest = 0;
+    for (int right = 0; right < nums.length; right++) {
+      int num = nums[right];
+      int count = treeMap.getOrDefault(num, 0);
+      treeMap.put(num, count + 1);
+      while (treeMap.lastKey() - treeMap.firstKey() > limit) {
+        int toRemove = nums[left];
+        int leftCount = treeMap.get(toRemove);
+        if (leftCount == 1) {
+          treeMap.remove(toRemove);
+        } else {
+          treeMap.put(toRemove, leftCount - 1);
+        }
+        left++;
+      }
+      longest = Math.max(longest, right - left + 1);
+    }
+    return longest;
+  }
+}
