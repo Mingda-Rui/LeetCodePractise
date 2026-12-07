@@ -1,13 +1,15 @@
 package pers.mingda.leetcode;
 
+import java.util.ArrayDeque;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.PriorityQueue;
 import java.util.TreeMap;
 
 public class LC1438LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit {
 }
 
-class LC1428Solution {
+class LC1438Solution {
   public int longestSubarray(int[] nums, int limit) {
     Comparator<LC1438Item> itemComparator = Comparator.comparingInt(LC1438Item::val);
     PriorityQueue<LC1438Item> minHeap = new PriorityQueue<>(itemComparator);
@@ -68,6 +70,41 @@ class LC1438TreeMapSolution {
       }
       longest = Math.max(longest, right - left + 1);
     }
+    return longest;
+  }
+}
+
+class LC1438MonotonicStackSolution {
+  public int longestSubarray(int[] nums, int limit) {
+    Deque<Integer> maxQueue = new ArrayDeque<>();
+    Deque<Integer> minQueue = new ArrayDeque<>();
+
+    int left = 0;
+    int longest = 0;
+    for (int right = 0; right < nums.length; right++) {
+      int num = nums[right];
+      while (!maxQueue.isEmpty() && maxQueue.peekLast() < num) {
+        maxQueue.removeLast();
+      }
+      maxQueue.addLast(num);
+      while (!minQueue.isEmpty() && minQueue.peekLast() > num) {
+        minQueue.removeLast();
+      }
+      minQueue.addLast(num);
+
+      while (!maxQueue.isEmpty() && !minQueue.isEmpty() && maxQueue.peekFirst() - minQueue.peekFirst() > limit) {
+        int toRemove = nums[left];
+        if (maxQueue.peekFirst() == toRemove) {
+          maxQueue.removeFirst();
+        }
+        if (minQueue.peekFirst() == toRemove) {
+          minQueue.removeFirst();
+        }
+        left++;
+      }
+      longest = Math.max(longest, right - left + 1);
+    }
+
     return longest;
   }
 }
