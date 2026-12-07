@@ -1,0 +1,47 @@
+package pers.mingda.leetcode;
+
+import java.util.Comparator;
+import java.util.PriorityQueue;
+
+public class LC1438LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit {
+}
+
+class LC1428Solution {
+  public int longestSubarray(int[] nums, int limit) {
+    Comparator<LC1438Item> itemComparator = Comparator.comparingInt(LC1438Item::val);
+    PriorityQueue<LC1438Item> minHeap = new PriorityQueue<>(itemComparator);
+    PriorityQueue<LC1438Item> maxHeap = new PriorityQueue<>(itemComparator.reversed());
+
+    int left = 0;
+    int longest = 0;
+    for (int right = 0; right < nums.length; right++) {
+      LC1438Item curr = new LC1438Item(nums[right], right);
+      minHeap.add(curr);
+      maxHeap.add(curr);
+      while (!isWithinLimit(minHeap, maxHeap, limit)) {
+        while (!minHeap.isEmpty() && minHeap.peek().index() <= left) {
+          minHeap.remove();
+        }
+        while(!maxHeap.isEmpty() && maxHeap.peek().index() <= left) {
+          maxHeap.remove();
+        }
+        left++;
+      }
+      longest = Math.max(longest, right - left + 1);
+    }
+    return longest;
+  }
+
+  private boolean isWithinLimit(PriorityQueue<LC1438Item> minHeap, PriorityQueue<LC1438Item> maxHeap, int limit) {
+    return getAbsDiff(minHeap, maxHeap) <= limit;
+  }
+
+  private int getAbsDiff(PriorityQueue<LC1438Item> minHeap, PriorityQueue<LC1438Item> maxHeap) {
+    if (minHeap.isEmpty() || maxHeap.isEmpty()) {
+      return -1;
+    }
+    return maxHeap.peek().val() - minHeap.peek().val();
+  }
+}
+
+record LC1438Item(int val, int index) {}
