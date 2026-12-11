@@ -16,11 +16,11 @@ class LC1373Solution {
     return max;
   }
 
-  public Result maxSumBSTHelper(TreeNode root) {
-    if (root == null) return new Result(Integer.MAX_VALUE, Integer.MIN_VALUE, 0);
+  public LC1371Result maxSumBSTHelper(TreeNode root) {
+    if (root == null) return new LC1371Result(Integer.MAX_VALUE, Integer.MIN_VALUE, 0);
 
-    Result lResult = maxSumBSTHelper(root.left);
-    Result rResult = maxSumBSTHelper(root.right);
+    LC1371Result lResult = maxSumBSTHelper(root.left);
+    LC1371Result rResult = maxSumBSTHelper(root.right);
 
     if (lResult == null || lResult.large >= root.val) return null;
     if (rResult == null || rResult.small <= root.val) return null;
@@ -29,17 +29,17 @@ class LC1373Solution {
     int larget = Math.max(root.val, rResult.large);
     int sum = lResult.sum + rResult.sum + root.val;
     max = Math.max(max, sum);
-    return new Result(small, larget, sum);
+    return new LC1371Result(small, larget, sum);
   }
 }
 
-class Result {
+class LC1371Result {
 
   int small;
   int large;
   int sum;
 
-  public Result(int small, int large, int sum) {
+  public LC1371Result(int small, int large, int sum) {
     this.small = small;
     this.large = large;
     this.sum = sum;
