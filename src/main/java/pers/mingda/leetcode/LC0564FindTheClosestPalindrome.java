@@ -7,7 +7,7 @@ import javax.annotation.Nonnull;
 public class LC0564FindTheClosestPalindrome {
 }
 
-class Solution {
+class LC0564Solution {
   public String nearestPalindromic(String n) {
     long num = Long.parseLong(n);
     List<Long> candidates = getCandidates(n);
