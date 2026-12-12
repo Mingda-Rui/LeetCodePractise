@@ -14,7 +14,7 @@ public class LC1428LeftmostColumnWithAtLeastAOne {
  * };
  */
 
-class LC1428Solution {
+class LC1428BinarySearchSolution {
   public int leftMostColumnWithOne(LC1428BinaryMatrix binaryMatrix) {
     List<Integer> dimensions = binaryMatrix.dimensions();
     int rows = dimensions.get(0);
@@ -44,6 +44,35 @@ class LC1428Solution {
       }
     }
     return start == 0 && binaryMatrix.get(row, 0) == 0 ? -1 : start;
+  }
+}
+
+/**
+ * // This is the BinaryMatrix's API interface.
+ * // You should not implement it, or speculate about its implementation
+ * interface BinaryMatrix {
+ *     public int get(int row, int col) {}
+ *     public List<Integer> dimensions {}
+ * };
+ */
+
+class LC1428Solution {
+  public int leftMostColumnWithOne(LC1428BinaryMatrix binaryMatrix) {
+    List<Integer> dimensions = binaryMatrix.dimensions();
+    int rows = dimensions.get(0);
+    int cols = dimensions.get(1);
+    int j = cols - 1;
+
+    for (int i = 0; i < rows; i++) {
+      while (j >= 0 && binaryMatrix.get(i, j) == 1) {
+        j--;
+      }
+      if (j < 0) {
+        break;
+      }
+    }
+
+    return j + 1 == cols ? -1 : j + 1;
   }
 }
 
