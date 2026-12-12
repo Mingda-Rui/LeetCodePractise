@@ -28,7 +28,7 @@ class LC2709Solution {
     }
 
     int combinedSize = maxVal + 1 + nums.length;
-    UnionFind uf = new UnionFind(combinedSize);
+    LC2709UnionFind uf = new LC2709UnionFind(combinedSize);
     for (int i = 0; i < nums.length; i++) {
       int num = nums[i];
       List<Integer> primes = getPrimes(num, smallestPrimes);
@@ -51,7 +51,7 @@ class LC2709Solution {
     return primes;
   }
 
-  private boolean areSameGroup(UnionFind uf, int combinedSize, int numLen) {
+  private boolean areSameGroup(LC2709UnionFind uf, int combinedSize, int numLen) {
     for (int i = combinedSize - numLen + 1; i < combinedSize; i++) {
       if (uf.find(i) != uf.find(i - 1)) {
         return false;
@@ -61,12 +61,12 @@ class LC2709Solution {
   }
 }
 
-class UnionFind {
+class LC2709UnionFind {
 
   private final int[] parents;
   private final int[] sizes;
 
-  public UnionFind(int size) {
+  public LC2709UnionFind(int size) {
     this.parents = new int[size];
     this.sizes = new int[size];
 
