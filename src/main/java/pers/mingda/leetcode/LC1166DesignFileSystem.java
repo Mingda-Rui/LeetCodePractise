@@ -5,11 +5,11 @@ import java.util.Map;
 
 public class LC1166DesignFileSystem {}
 
-class FileSystem {
+class LC1166FileSystem {
 
   File root;
 
-  public FileSystem() {
+  public LC1166FileSystem() {
     root = new File("/", 0);
   }
 
